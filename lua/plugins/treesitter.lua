@@ -3,6 +3,6 @@ return {
   lazy = false,
   build = ":TSUpdate",
   config = function()
-    require("nvim-treesitter").install({ "lua", "go", "gomod", "gosum" })
+    require("nvim-treesitter").install({ "lua", "go", "gomod", "gosum", "python" })
   end,
 }
