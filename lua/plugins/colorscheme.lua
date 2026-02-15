@@ -1,4 +1,5 @@
 return {
+  --[[
   {
     "lifepillar/vim-solarized8",
     priority = 1000,
@@ -8,4 +9,39 @@ return {
     end,
   },
   { "folke/tokyonight.nvim" },
+  {
+    "catppuccin/nvim",
+    name = "catppuccin",
+    priority = 1000,
+    config = function()
+      vim.cmd("colorscheme catppuccin-mocha")
+    end,
+  },
+  {
+  "Tsuzat/NeoSolarized.nvim",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require("NeoSolarized").setup({
+      style = "dark", -- or "light"
+      transparent = false,
+    })
+    vim.cmd("colorscheme NeoSolarized")
+  end,
+  },
+  --]]
+  {
+  "craftzdog/solarized-osaka.nvim",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require("solarized-osaka").setup({
+      styles = {
+        comments = { italic = true },
+        keywords = { italic = true },
+      },
+    })
+    vim.cmd("colorscheme solarized-osaka")
+  end,
+  }
 }

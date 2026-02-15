@@ -7,7 +7,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)                -- show docs popup
     vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)      -- rename symbol
     vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts) -- code actions
-    vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, opts) -- show error details
+    vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts) -- show error details
     vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)        -- previous diagnostic
     vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)        -- next diagnostic
   end,
