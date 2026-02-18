@@ -29,7 +29,6 @@ return {
     vim.cmd("colorscheme NeoSolarized")
   end,
   },
-  --]]
   {
   "craftzdog/solarized-osaka.nvim",
   lazy = false,
@@ -42,6 +41,17 @@ return {
       },
     })
     vim.cmd("colorscheme solarized-osaka")
+  end,
+  }
+
+  --]]
+  {
+  "tomasiser/vim-code-dark",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    vim.opt.termguicolors = true
+    vim.cmd("colorscheme codedark")
   end,
   }
 }

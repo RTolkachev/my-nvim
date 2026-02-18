@@ -23,6 +23,7 @@ vim.opt.signcolumn = "yes"   -- always show the sign column (prevents layout shi
 vim.opt.scrolloff = 8        -- keep 8 lines visible above/below cursor
 vim.opt.cursorline = true    -- highlight the line the cursor is on
 vim.opt.wrap = false         -- don't wrap long lines
+vim.opt.colorcolumn = "120"  -- show vertical line at column 120
 
 -- Splits
 vim.opt.splitbelow = true -- new horizontal splits open below
