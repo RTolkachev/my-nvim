@@ -44,7 +44,6 @@ return {
   end,
   }
 
-  --]]
   {
   "tomasiser/vim-code-dark",
   lazy = false,
@@ -52,6 +51,18 @@ return {
   config = function()
     vim.opt.termguicolors = true
     vim.cmd("colorscheme codedark")
+  end,
+  }
+
+  --]]
+  {
+  "NTBBloodbath/doom-one.nvim",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    vim.g.doom_one_cursor_coloring = true
+    vim.g.doom_one_italic_comments = true
+    vim.cmd("colorscheme doom-one")
   end,
   }
 }
