@@ -1,8 +1,14 @@
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "master",
   lazy = false,
   build = ":TSUpdate",
   config = function()
-    require("nvim-treesitter").install({ "lua", "go", "gomod", "gosum", "python" })
+    require("nvim-treesitter.configs").setup({
+      ensure_installed = { "lua", "go", "gomod", "gosum", "python", "sql", "zig", "typescript", "tsx", "javascript" },
+      auto_install = true,
+      highlight = { enable = true },
+      indent = { enable = true },
+    })
   end,
 }

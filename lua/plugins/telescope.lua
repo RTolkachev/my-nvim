@@ -1,8 +1,18 @@
 return {
   "nvim-telescope/telescope.nvim",
   branch = "master",
-  dependencies = { "nvim-lua/plenary.nvim" }, -- required utility library
+  dependencies = {
+    "nvim-lua/plenary.nvim", -- required utility library
+    { "nvim-telescope/telescope-fzf-native.nvim", build = "make" }, -- native fzf sorter
+  },
   config = function()
+    require("telescope").setup({
+      extensions = {
+        fzf = {}, -- use native fzf sorter for faster/better fuzzy matching
+      },
+    })
+    require("telescope").load_extension("fzf")
+
     local builtin = require("telescope.builtin")
 
     -- File finders

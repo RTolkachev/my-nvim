@@ -32,8 +32,29 @@ vim.lsp.config.pyright = {
   root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
 }
 
--- Enable both
-vim.lsp.enable({ "gopls", "pyright" })
+-- TypeScript / JavaScript LSP (install: npm install -g typescript typescript-language-server)
+vim.lsp.config.ts_ls = {
+  cmd = { "typescript-language-server", "--stdio" },
+  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+  root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" },
+}
+
+-- Zig LSP
+vim.lsp.config.zls = {
+  cmd = { "zls" },
+  filetypes = { "zig", "zir" },
+  root_markers = { "build.zig", ".git" },
+}
+
+-- SQL LSP (install: go install github.com/sqls-server/sqls@latest)
+vim.lsp.config.sqls = {
+  cmd = { "sqls" },
+  filetypes = { "sql", "mysql" },
+  root_markers = { ".sqls.yml", ".git" },
+}
+
+-- Enable all
+vim.lsp.enable({ "gopls", "pyright", "ts_ls", "zls", "sqls" })
 
 -- Format on save: Go (organize imports + format)
 vim.api.nvim_create_autocmd("BufWritePre", {
@@ -56,6 +77,22 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 -- Format on save: Python
 vim.api.nvim_create_autocmd("BufWritePre", {
   pattern = "*.py",
+  callback = function()
+    vim.lsp.buf.format({ async = false })
+  end,
+})
+
+-- Format on save: TypeScript / JavaScript
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = { "*.ts", "*.tsx", "*.js", "*.jsx" },
+  callback = function()
+    vim.lsp.buf.format({ async = false })
+  end,
+})
+
+-- Format on save: Zig
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = "*.zig",
   callback = function()
     vim.lsp.buf.format({ async = false })
   end,
