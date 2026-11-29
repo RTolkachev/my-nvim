@@ -21,5 +21,8 @@ return {
     vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Find buffers" })
     vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Find help" })
     vim.keymap.set("n", "<leader>fr", builtin.oldfiles, { desc = "Recent files" })
+
+    -- Spelling: fuzzy-pick a suggestion for the word under the cursor
+    vim.keymap.set("n", "z=", builtin.spell_suggest, { desc = "Spelling suggestions" })
   end,
 }

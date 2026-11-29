@@ -40,10 +40,7 @@ return {
         { name = "buffer" },   -- buffer words as fallback
       }),
     })
-
-    -- Tell LSP servers about cmp's extended capabilities
-    vim.lsp.config("*", {
-      capabilities = require("cmp_nvim_lsp").default_capabilities(),
-    })
+    -- LSP capabilities for cmp are registered in plugins/lsp.lua (at startup,
+    -- so servers that attach before the first InsertEnter get them too).
   end,
 }
