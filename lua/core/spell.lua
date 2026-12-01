@@ -8,7 +8,7 @@ local spelldir = vim.fn.stdpath("config") .. "/spell"
 local addfile = spelldir .. "/en.utf-8.add"
 
 vim.opt.spelllang = { "en_us" }
-vim.opt.spelloptions = { "camel", "noplainbuffer" } -- check camelCase parts separately
+vim.opt.spelloptions = { "camel" } -- check camelCase parts separately
 vim.opt.spellfile = addfile -- `zg` saves words here (tracked in git)
 vim.opt.spellsuggest = { "best", 9 }
 
@@ -19,6 +19,20 @@ local spl_stat = vim.uv.fs_stat(addfile .. ".spl")
 if add_stat and (not spl_stat or spl_stat.mtime.sec < add_stat.mtime.sec) then
   vim.cmd("silent! mkspell! " .. vim.fn.fnameescape(addfile))
 end
+
+-- Make misspellings visible: doom-one draws them as a pale pink undercurl that
+-- disappears on a dark background. Re-applied whenever a colorscheme loads.
+local function spell_highlights()
+  vim.api.nvim_set_hl(0, "SpellBad", { undercurl = true, sp = "#ff6c6b", fg = "#ff6c6b" })  -- misspelled
+  vim.api.nvim_set_hl(0, "SpellCap", { undercurl = true, sp = "#ecbe7b" })                  -- should be capitalized
+  vim.api.nvim_set_hl(0, "SpellRare", { undercurl = true, sp = "#51afef" })                 -- rare word
+  vim.api.nvim_set_hl(0, "SpellLocal", { undercurl = true, sp = "#51afef" })                -- other-region spelling
+end
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup("user_spell_hl", { clear = true }),
+  callback = spell_highlights,
+})
+spell_highlights()
 
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("user_spell", { clear = true }),
